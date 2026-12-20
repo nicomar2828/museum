@@ -6,7 +6,7 @@
   <title>The Museum of Us — Plantilla Interactiva</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&family=Great+Vibes&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
   <style>
     :root {
       --burgundy-deep: #4a0a0f;
@@ -482,6 +482,35 @@
       font-size: 11px;
     }
 
+    .p1-cover-edit-btn {
+      display: none;
+      position: relative;
+      z-index: 25;
+      margin-bottom: 10px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-bright);
+      background: rgba(24, 9, 10, 0.88);
+      color: var(--gold-bright);
+      font-family: 'Inter', sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+
+    body.edit-mode .p1-cover-edit-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    body.edit-mode .p1-cover-edit-btn:hover {
+      background: rgba(125, 20, 26, 0.92);
+      transform: translateY(-1px);
+    }
+
     /* ============ PAGE 1: COVER (THE MUSEUM OF US) ============ */
     .p1-wrap {
       position: relative;
@@ -814,7 +843,7 @@
     /* ============ PAGE 4: MAIN GALLERY HALL ============ */
     .p4-wrap {
       position: relative;
-      z-index: 4;
+      z-index: 10;
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -873,7 +902,7 @@
       right: 0;
       height: 112px;
       pointer-events: none;
-      z-index: 9;
+      z-index: 3;
     }
 
     .p4-footer {
@@ -1674,6 +1703,115 @@
       transform: translateX(-50%) translateY(0);
     }
 
+
+    /* ============ FLOATING TEXT FORMAT BAR (EDIT MODE) ============ */
+    .text-format-bar {
+      display: none;
+      position: fixed;
+      z-index: 1800;
+      background: rgba(24, 9, 10, 0.96);
+      border: 1.5px solid var(--gold-main);
+      border-radius: 10px;
+      padding: 6px 8px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+      align-items: center;
+      gap: 6px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .text-format-bar.open {
+      display: flex;
+    }
+
+    .tf-select {
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(212, 166, 74, 0.45);
+      background: #160708;
+      color: #fdf4e3;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .tf-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      border: 1px solid rgba(212, 166, 74, 0.4);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fdf4e3;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .tf-btn:hover {
+      border-color: var(--gold-bright);
+      background: rgba(212, 166, 74, 0.22);
+    }
+
+    .tf-btn.active {
+      background: linear-gradient(135deg, #d4a64a, #b38025);
+      color: #1c0b07;
+      border-color: #f6e297;
+      font-weight: 700;
+    }
+
+    .export-option-card {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      width: 100%;
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(212, 166, 74, 0.45);
+      background: rgba(255, 255, 255, 0.05);
+      color: #fdf4e3;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .export-option-card:hover {
+      background: rgba(212, 166, 74, 0.18);
+      border-color: var(--gold-bright);
+      transform: translateY(-1px);
+    }
+
+    .export-option-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--gold-bright);
+    }
+
+    .export-option-desc {
+      font-size: 12px;
+      color: #dfd0b8;
+      line-height: 1.4;
+    }
+
+    /* Pure Museum Export Mode (no top bar) */
+    body.pure-museum-mode .editor-bar,
+    body.pure-museum-mode .edit-banner,
+    body.pure-museum-mode .page-strip,
+    body.pure-museum-mode .img-edit-btn,
+    body.pure-museum-mode .audio-upload-inline,
+    body.pure-museum-mode .p14-bg-edit-btn,
+    body.pure-museum-mode .text-format-bar {
+      display: none !important;
+    }
+
+    body.pure-museum-mode .stage-shell {
+      padding-top: 16px;
+      padding-bottom: 16px;
+    }
+
     /* ============ RESPONSIVE ============ */
     @media (max-width: 860px) {
       .bar-brand span { display: none; }
@@ -1761,10 +1899,8 @@
           <div class="gold-frame p1-frame-box">
             <div class="gold-frame-inner">
               <img data-img="heroCouple" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Pareja en el museo" />
-              <button class="img-edit-btn" type="button" data-change-img="heroCouple">
-                <span class="img-edit-pill">📷 Cambiar foto de portada</span>
-              </button>
               <div class="p1-overlay">
+                <button class="p1-cover-edit-btn" type="button" data-change-img="heroCouple">📷 Cambiar foto de portada</button>
                 <div class="p1-the" data-edit="p1The">THE</div>
                 <h1 class="p1-title" data-edit="p1Title">MUSEUM OF US</h1>
                 <p class="p1-sub" data-edit="p1Sub">let's tour our story &amp; memories</p>
@@ -1971,8 +2107,8 @@
           </defs>
           <path d="M 35 42 Q 145 96 255 42" fill="none" stroke="#9d1118" stroke-width="11" stroke-linecap="round"/>
           <path d="M 35 42 Q 145 96 255 42" fill="none" stroke="#d42b33" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
-          <path d="M 255 42 Q 365 92 430 48" fill="none" stroke="#9d1118" stroke-width="10" stroke-linecap="round"/>
-          <path d="M 570 48 Q 635 92 745 42" fill="none" stroke="#9d1118" stroke-width="10" stroke-linecap="round"/>
+          <path d="M 255 42 Q 500 98 745 42" fill="none" stroke="#9d1118" stroke-width="11" stroke-linecap="round"/>
+          <path d="M 255 42 Q 500 98 745 42" fill="none" stroke="#d42b33" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
           <path d="M 745 42 Q 855 96 965 42" fill="none" stroke="#9d1118" stroke-width="11" stroke-linecap="round"/>
           <path d="M 745 42 Q 855 96 965 42" fill="none" stroke="#d42b33" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
           <!-- Stanchion posts -->
@@ -2433,6 +2569,43 @@
     </div>
   </div>
 
+  <!-- FLOATING TEXT FORMAT BAR -->
+  <div class="text-format-bar" id="textFormatBar" role="toolbar" aria-label="Formato de texto">
+    <select id="tfFontSelect" class="tf-select" aria-label="Cambiar fuente">
+      <option value="">Fuente original</option>
+      <option value="'Libre Baskerville', Georgia, serif">Libre Baskerville (Editorial)</option>
+      <option value="'Cormorant Garamond', Georgia, serif">Cormorant Garamond</option>
+      <option value="'Cinzel', Georgia, serif">Cinzel (Museo)</option>
+      <option value="'Great Vibes', cursive">Great Vibes (Manuscrita)</option>
+      <option value="'Inter', sans-serif">Inter (Moderna)</option>
+    </select>
+    <button id="tfBoldBtn" class="tf-btn" type="button" title="Negrita"><b>B</b></button>
+    <button id="tfItalicBtn" class="tf-btn" type="button" title="Cursiva"><i>I</i></button>
+    <button id="tfCloseBtn" class="tf-btn" type="button" title="Cerrar barra de formato">✕</button>
+  </div>
+
+  <!-- EXPORT OPTIONS MODAL -->
+  <div class="modal-backdrop" id="exportModal" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+    <div class="modal-box">
+      <h3 class="modal-title" id="exportModalTitle">Exportar HTML</h3>
+      <p class="modal-desc">Elige cómo deseas descargar tu museo personalizado:</p>
+
+      <button id="btnExportFull" class="export-option-card" type="button">
+        <span class="export-option-title">1. Plantilla completa editable (actual)</span>
+        <span class="export-option-desc">Incluye la barra superior, el selector de páginas, los controles de audio y la opción de seguir editando textos, fotos y canciones.</span>
+      </button>
+
+      <button id="btnExportPure" class="export-option-card" type="button">
+        <span class="export-option-title">2. Solo museo (sin barra superior)</span>
+        <span class="export-option-desc">Versión limpia lista para regalar o compartir: muestra únicamente la presentación gráfica interactiva del museo, sin menús ni herramientas de edición.</span>
+      </button>
+
+      <div class="modal-actions">
+        <button id="btnCloseExportModal" class="bar-btn" type="button">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
   <!-- TOAST -->
   <div class="toast" id="toast"></div>
 
@@ -2469,6 +2642,15 @@
       const btnCancelReset = document.getElementById('btnCancelReset');
       const btnConfirmReset = document.getElementById('btnConfirmReset');
       const toastEl = document.getElementById('toast');
+      const textFormatBar = document.getElementById('textFormatBar');
+      const tfFontSelect = document.getElementById('tfFontSelect');
+      const tfBoldBtn = document.getElementById('tfBoldBtn');
+      const tfItalicBtn = document.getElementById('tfItalicBtn');
+      const tfCloseBtn = document.getElementById('tfCloseBtn');
+      const exportModal = document.getElementById('exportModal');
+      const btnExportFull = document.getElementById('btnExportFull');
+      const btnExportPure = document.getElementById('btnExportPure');
+      const btnCloseExportModal = document.getElementById('btnCloseExportModal');
 
       // Capture defaults from DOM before applying any saved state
       const defaultTexts = {};
@@ -2483,6 +2665,7 @@
 
       let state = {
         texts: {},
+        styles: {},
         images: {},
         bgm: null, // { name, dataUrl }
         songs: [null, null, null] // each { name, dataUrl }
@@ -2492,6 +2675,7 @@
       let isEditMode = false;
       let activeImgKey = null;
       let activeSongUploadIdx = null;
+      let activeTextEl = null;
       let visitedExhibits = new Set();
       let noClicks = 0;
 
@@ -2512,7 +2696,7 @@
           if (embeddedRaw && embeddedRaw !== '{}') {
             const parsed = JSON.parse(embeddedRaw);
             if (parsed && typeof parsed === 'object') {
-              state = Object.assign({ texts: {}, images: {}, bgm: null, songs: [null, null, null] }, parsed);
+              state = Object.assign({ texts: {}, styles: {}, images: {}, bgm: null, songs: [null, null, null] }, parsed);
               return;
             }
           }
@@ -2522,7 +2706,7 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
-            state = Object.assign({ texts: {}, images: {}, bgm: null, songs: [null, null, null] }, parsed);
+            state = Object.assign({ texts: {}, styles: {}, images: {}, bgm: null, songs: [null, null, null] }, parsed);
           }
         } catch (e) {}
       }
@@ -2535,10 +2719,29 @@
         }
       }
 
+      function applyStyleToEl(el, st) {
+        if (st && st.fontFamily) {
+          el.style.fontFamily = st.fontFamily;
+        } else {
+          el.style.fontFamily = '';
+        }
+        if (st && typeof st.bold === 'boolean') {
+          el.style.fontWeight = st.bold ? '700' : '400';
+        } else {
+          el.style.fontWeight = '';
+        }
+        if (st && typeof st.italic === 'boolean') {
+          el.style.fontStyle = st.italic ? 'italic' : 'normal';
+        } else {
+          el.style.fontStyle = '';
+        }
+      }
+
       function applyStateToDOM() {
         document.querySelectorAll('[data-edit]').forEach((el) => {
           const key = el.dataset.edit;
           el.innerHTML = state.texts[key] !== undefined ? state.texts[key] : defaultTexts[key];
+          applyStyleToEl(el, state.styles && state.styles[key]);
         });
         document.querySelectorAll('img[data-img]').forEach((img) => {
           const key = img.dataset.img;
@@ -2575,6 +2778,7 @@
 
       function goToPage(idx) {
         if (idx < 0 || idx >= slides.length) return;
+        hideTextFormatBar();
         currentPage = idx;
         slides.forEach((s, i) => s.classList.toggle('active', i === idx));
         pageSelector.value = String(idx);
@@ -2617,20 +2821,111 @@
           el.spellcheck = false;
         });
 
+        if (!enabled) {
+          hideTextFormatBar();
+        }
         // Reset playful No button offset in edit mode
         if (enabled && btnDateNo) {
           btnDateNo.style.transform = '';
         }
 
-        showToast(enabled ? 'Modo Edición activado: edita textos, fotos y audios.' : 'Modo Vista Previa activado.');
+        showToast(enabled ? 'Modo Edición activado: haz clic en un texto para editarlo o cambiar su fuente.' : 'Modo Vista Previa activado.');
       }
+
+      // ============ PER-TEXT-BOX FORMAT BAR (FONT, BOLD, ITALIC) ============
+      function showTextFormatBar(el) {
+        if (!isEditMode || !el) return;
+        activeTextEl = el;
+        const key = el.dataset.edit;
+        const st = (state.styles && state.styles[key]) || {};
+        const comp = window.getComputedStyle(el);
+
+        tfFontSelect.value = st.fontFamily || '';
+        const isBold = typeof st.bold === 'boolean' ? st.bold : parseInt(comp.fontWeight, 10) >= 600;
+        const isItalic = typeof st.italic === 'boolean' ? st.italic : comp.fontStyle === 'italic';
+        tfBoldBtn.classList.toggle('active', isBold);
+        tfItalicBtn.classList.toggle('active', isItalic);
+
+        textFormatBar.classList.add('open');
+        positionTextFormatBar(el);
+      }
+
+      function positionTextFormatBar(el) {
+        if (!el || !textFormatBar.classList.contains('open')) return;
+        const rect = el.getBoundingClientRect();
+        const barW = textFormatBar.offsetWidth || 290;
+        const barH = textFormatBar.offsetHeight || 44;
+        let top = rect.top - barH - 8;
+        if (top < 92) top = rect.bottom + 8;
+        let left = rect.left + (rect.width - barW) / 2;
+        left = Math.max(10, Math.min(window.innerWidth - barW - 10, left));
+        textFormatBar.style.top = `${Math.round(top)}px`;
+        textFormatBar.style.left = `${Math.round(left)}px`;
+      }
+
+      function hideTextFormatBar() {
+        textFormatBar.classList.remove('open');
+        activeTextEl = null;
+      }
+
+      function updateActiveTextStyle(patch) {
+        if (!activeTextEl) return;
+        const key = activeTextEl.dataset.edit;
+        if (!state.styles) state.styles = {};
+        state.styles[key] = Object.assign({}, state.styles[key] || {}, patch);
+        applyStyleToEl(activeTextEl, state.styles[key]);
+        saveState();
+        showTextFormatBar(activeTextEl);
+      }
+
+      textFormatBar.addEventListener('mousedown', (e) => {
+        if (e.target.tagName !== 'SELECT') e.preventDefault();
+      });
+
+      tfFontSelect.addEventListener('change', () => {
+        updateActiveTextStyle({ fontFamily: tfFontSelect.value });
+      });
+
+      tfBoldBtn.addEventListener('click', () => {
+        if (!activeTextEl) return;
+        const key = activeTextEl.dataset.edit;
+        const cur = state.styles && state.styles[key] && typeof state.styles[key].bold === 'boolean'
+          ? state.styles[key].bold
+          : parseInt(window.getComputedStyle(activeTextEl).fontWeight, 10) >= 600;
+        updateActiveTextStyle({ bold: !cur });
+      });
+
+      tfItalicBtn.addEventListener('click', () => {
+        if (!activeTextEl) return;
+        const key = activeTextEl.dataset.edit;
+        const cur = state.styles && state.styles[key] && typeof state.styles[key].italic === 'boolean'
+          ? state.styles[key].italic
+          : window.getComputedStyle(activeTextEl).fontStyle === 'italic';
+        updateActiveTextStyle({ italic: !cur });
+      });
+
+      tfCloseBtn.addEventListener('click', hideTextFormatBar);
+
+      document.addEventListener('click', (e) => {
+        if (!isEditMode) return;
+        if (!textFormatBar.contains(e.target) && !e.target.closest('[data-edit]')) {
+          hideTextFormatBar();
+        }
+      });
+
+      window.addEventListener('resize', () => positionTextFormatBar(activeTextEl));
+      window.addEventListener('scroll', () => positionTextFormatBar(activeTextEl), { passive: true });
 
       // Bind inline text edits
       document.querySelectorAll('[data-edit]').forEach((el) => {
         el.addEventListener('click', (e) => {
           if (isEditMode) {
             e.stopPropagation();
+            showTextFormatBar(el);
           }
+        });
+        el.addEventListener('focus', () => {
+          if (isEditMode) showTextFormatBar(el);
         });
         el.addEventListener('input', () => {
           state.texts[el.dataset.edit] = el.innerHTML;
@@ -2924,32 +3219,59 @@
         songFileInput.value = '';
       });
 
-      // ============ EXPORT STANDALONE PERSONALIZED HTML ============
-      btnExportHtml.addEventListener('click', () => {
+      // ============ EXPORT STANDALONE PERSONALIZED HTML (2 MODES) ============
+      function triggerHtmlExport(pureMuseumOnly) {
         const wasEdit = isEditMode;
         if (wasEdit) setEditMode(false);
+        exportModal.classList.remove('open');
+
         const clone = document.documentElement.cloneNode(true);
         const embeddedScript = clone.querySelector('#embedded-museum-state');
         if (embeddedScript) {
           embeddedScript.textContent = JSON.stringify(state).replace(/</g, '\\u003c');
         }
-        // Ensure slide 0 is active on open
         clone.querySelectorAll('.slide').forEach((s, i) => {
           s.classList.toggle('active', i === 0);
         });
+        const cloneBody = clone.querySelector('body');
+        if (cloneBody) {
+          cloneBody.classList.remove('edit-mode');
+          if (pureMuseumOnly) {
+            cloneBody.classList.add('pure-museum-mode');
+          } else {
+            cloneBody.classList.remove('pure-museum-mode');
+          }
+        }
+        const cloneToast = clone.querySelector('#toast');
+        if (cloneToast) cloneToast.classList.remove('show');
+
         const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
         const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'the-museum-of-us-personalizado.html';
+        a.download = pureMuseumOnly
+          ? 'the-museum-of-us-solo-museo.html'
+          : 'the-museum-of-us-plantilla-editable.html';
         document.body.appendChild(a);
         a.click();
         a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1500);
         if (wasEdit) setEditMode(true);
-        showToast('Plantilla personalizada exportada como HTML listo para compartir.');
+        showToast(
+          pureMuseumOnly
+            ? 'Exportado en modo Solo Museo (sin barra superior).'
+            : 'Exportado como plantilla completa editable.'
+        );
+      }
+
+      btnExportHtml.addEventListener('click', () => exportModal.classList.add('open'));
+      btnCloseExportModal.addEventListener('click', () => exportModal.classList.remove('open'));
+      exportModal.addEventListener('click', (e) => {
+        if (e.target === exportModal) exportModal.classList.remove('open');
       });
+      btnExportFull.addEventListener('click', () => triggerHtmlExport(false));
+      btnExportPure.addEventListener('click', () => triggerHtmlExport(true));
 
       // ============ RESET MODAL ============
       btnReset.addEventListener('click', () => resetModal.classList.add('open'));
@@ -2960,7 +3282,7 @@
       btnConfirmReset.addEventListener('click', () => {
         stopBgm();
         stopAllSongs();
-        state = { texts: {}, images: {}, bgm: null, songs: [null, null, null] };
+        state = { texts: {}, styles: {}, images: {}, bgm: null, songs: [null, null, null] };
         visitedExhibits.clear();
         updateVisitedBadges();
         try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
@@ -2981,9 +3303,18 @@
       initNavUI();
       loadState();
       applyStateToDOM();
-      setTimeout(() => {
-        showToast('Haz clic en "Editar plantilla" arriba para cambiar cualquier texto, imagen o audio.');
-      }, 650);
+      if (document.body.classList.contains('pure-museum-mode')) {
+        // In pure museum mode, start background music gently on the first interaction
+        const startOnce = () => {
+          if (!bgmPlaying && state.bgm && state.bgm.dataUrl) startBgm();
+          document.removeEventListener('click', startOnce);
+        };
+        document.addEventListener('click', startOnce);
+      } else {
+        setTimeout(() => {
+          showToast('Haz clic en "Editar plantilla" arriba para cambiar textos, fuentes, fotos o audios.');
+        }, 650);
+      }
     })();
   </script>
 </body>
